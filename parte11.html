@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parte 11 — Tamagotchi</title>
+    <!-- CSS compilado por Tailwind v4.1 vía Vite -->
+    <link href="/src/style.css" rel="stylesheet" />
+  </head>
+
+  <body class="bg-gray-50 text-gray-800 dark:bg-gray-950 dark:text-gray-100">
+    <!-- =======================
+         HEADER / NAV
+    ======================== -->
+    <header class="max-w-5xl mx-auto p-4 flex items-center justify-between">
+      <a class="text-xl font-bold text-brand" href="/"
+        >Tailwind v4.1 — Tutorial</a
+      >
+
+      <div class="md:hidden">
+        <button
+          id="menu-btn"
+          class="text-gray-600 hover:text-gray-800 focus:outline-none"
+          aria-label="Abrir menú"
+        >
+          <svg
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16m-7 6h7"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <nav
+        id="menu"
+        class="hidden md:flex text-sm flex-col md:flex-row items-center"
+        aria-label="Principal"
+      >
+        <a class="px-2 py-1 md:py-0 hover:underline" href="/index.html"
+          >Index</a
+        >
+        <a class="px-2 py-1 md:py-0 hover:underline" href="/parte1.html"
+          >Parte 1</a
+        >
+        <a class="px-2 py-1 md:py-0 hover:underline" href="/parte2.html"
+          >Parte 2</a
+        >
+        <a class="px-2 py-1 md:py-0 hover:underline" href="/parte3.html"
+          >Parte 3</a
+        >
+        <a class="px-2 py-1 md:py-0 hover:underline" href="/parte4.html"
+          >Parte 4</a
+        >
+        <a class="px-2 py-1 md:py-0 hover:underline" href="/parte5.html"
+          >Parte 5</a
+        >
+        <a class="px-2 py-1 md:py-0 hover:underline" href="/parte6.html"
+          >Parte 6</a
+        >
+        <a class="px-2 py-1 md:py-0 hover:underline" href="/parte7.html"
+          >Parte 7</a
+        >
+        <a class="px-2 py-1 md:py-0 hover:underline" href="/parte8.html"
+          >Parte 8</a
+        >
+        <a class="px-2 py-1 md:py-0 hover:underline" href="/parte9.html"
+          >Parte 9</a
+        >
+        <a class="px-2 py-1 md:py-0 hover:underline" href="/parte10.html"
+          >Parte 10</a
+        >
+        <a class="px-2 py-1 md:py-0 hover:underline" href="/parte11.html"
+          >Parte 11</a
+        >
+      </nav>
+    </header>
+
+    <!-- =======================
+         MAIN
+    ======================== -->
+    <main class="max-w-5xl mx-auto p-4 space-y-8">
+      <section>
+        <h1 class="text-3xl font-bold">Parte 11 — Tamagotchi</h1>
+        <p class="mt-2 text-gray-600 dark:text-gray-300">
+          Implementación de un componente Tamagotchi en React.js con Vite y CSS Tailwind v4.1.
+          Este componente demuestra el uso de hooks de React (useState, useEffect, useRef) junto
+          con las utilidades de Tailwind para crear una aplicación interactiva.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Componente Tamagotchi</h2>
+        <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+          El Tamagotchi es una mascota virtual que requiere atención constante. Tiene tres estados
+          principales que disminuyen con el tiempo: Hambre, Felicidad y Salud. Puedes interactuar
+          con él usando los botones de acción.
+        </p>
+
+        <!-- Contenedor para React -->
+        <div id="tamagotchi-root"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Características implementadas</h2>
+        <ul class="list-decimal list-inside text-sm text-gray-700 dark:text-gray-300 space-y-2">
+          <li>
+            <strong>Estados dinámicos:</strong> Hambre, Felicidad y Salud que se actualizan
+            automáticamente cada 3 segundos.
+          </li>
+          <li>
+            <strong>Interacciones:</strong> Alimentar aumenta el hambre y la salud, Jugar aumenta
+            la felicidad, y Dormir restaura la salud.
+          </li>
+          <li>
+            <strong>Indicadores visuales:</strong> Barras de progreso con colores que cambian
+            según el estado (verde, amarillo, rojo).
+          </li>
+          <li>
+            <strong>Emojis dinámicos:</strong> El emoji cambia según el estado del Tamagotchi
+            (feliz, triste, hambriento, normal).
+          </li>
+          <li>
+            <strong>Diseño responsive:</strong> Se adapta a diferentes tamaños de pantalla usando
+            las utilidades de Tailwind.
+          </li>
+          <li>
+            <strong>Modo oscuro:</strong> Soporte completo para dark mode usando las variantes
+            dark: de Tailwind.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Tecnologías utilizadas</h2>
+        <div class="grid gap-4 md:grid-cols-2 mt-4">
+          <div>
+            <h3 class="font-semibold mb-2">React</h3>
+            <ul class="list-disc list-inside text-sm text-gray-600 dark:text-gray-300 space-y-1">
+              <li>useState para manejo de estado</li>
+              <li>useEffect para efectos secundarios</li>
+              <li>useRef para referencias</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-2">Tailwind CSS v4.1</h3>
+            <ul class="list-disc list-inside text-sm text-gray-600 dark:text-gray-300 space-y-1">
+              <li>Utilidades de espaciado y layout</li>
+              <li>Gradientes y sombras</li>
+              <li>Variantes dark: para modo oscuro</li>
+              <li>Animaciones y transiciones</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================
+         SCRIPTS
+    ======================== -->
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Toggle del menú móvil
+      const menuBtn = document.getElementById("menu-btn");
+      const menu = document.getElementById("menu");
+      if (menuBtn) {
+        menuBtn.addEventListener("click", () => {
+          menu.classList.toggle("hidden");
+        });
+      }
+
+      // Resaltar enlace activo en la nav
+      const currentPath = window.location.pathname;
+      document.querySelectorAll("nav a").forEach((link) => {
+        if (link.getAttribute("href") === currentPath) {
+          link.classList.add("font-bold", "text-brand");
+        }
+      });
+    </script>
+  </body>
+</html>
+

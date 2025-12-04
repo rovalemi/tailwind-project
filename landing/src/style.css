@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* Hacer que dark:* dependa de la clase .dark en el árbol */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================
+   Capa de tema (tokens)
+   ========================== */
+@layer theme {
+  @theme {
+    --color-brand: #6366f1; /* indigo-500 para videojuegos */
+  }
+}
+
+/* ==========================
+   Componentes reutilizables
+   ========================== */
+@layer components {
+  .btn {
+    /* Botón base accesible y reutilizable */
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2
+           font-medium shadow-sm transition
+           focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    /* Variante primaria: úsala junto a .btn → class="btn btn-primary" */
+    @apply bg-brand text-white hover:bg-brand/90 focus:ring-brand;
+  }
+  
+  .btn-ghost {
+    /* Variante ghost: úsala junto a .btn → class="btn btn-ghost" */
+    @apply bg-transparent border border-gray-300 text-gray-700
+           hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300
+           dark:hover:bg-gray-800 focus:ring-gray-400;
+  }
+
+  .chip {
+    /* Chip base para filtros y tags */
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium
+           bg-gray-100 text-gray-700 border border-gray-200
+           dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700
+           transition-colors cursor-pointer
+           hover:bg-gray-200 dark:hover:bg-gray-700
+           focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-1;
+  }
+  
+  .chip[aria-pressed="true"] {
+    @apply bg-brand text-white border-brand;
+  }
+
+  .panel {
+    /* Panel base para cards y contenedores */
+    @apply p-4 bg-white rounded-lg shadow-sm border border-gray-200
+           dark:bg-gray-800 dark:border-gray-700 transition-colors;
+  }
+
+  .table-lite {
+    /* Tabla ligera accesible */
+    @apply border-collapse w-full text-sm;
+  }
+  
+  .table-lite thead {
+    @apply bg-gray-50 dark:bg-gray-900;
+  }
+  
+  .table-lite th {
+    @apply px-4 py-2 text-left text-xs font-semibold text-gray-700
+           dark:text-gray-300 uppercase tracking-wider;
+  }
+  
+  .table-lite td {
+    @apply px-4 py-3 text-sm text-gray-900 dark:text-gray-100
+           border-t border-gray-200 dark:border-gray-700;
+  }
+  
+  .table-lite tbody tr {
+    @apply hover:bg-gray-50 dark:hover:bg-gray-800
+           focus-within:bg-gray-50 dark:focus-within:bg-gray-800
+           transition-colors;
+  }
+  
+  .table-lite tbody tr:focus {
+    @apply outline-none ring-2 ring-brand ring-offset-1;
+  }
+
+  .cta-glow {
+    /* Efecto glow en hover para CTAs */
+    @apply relative;
+  }
+  
+  .cta-glow::before {
+    content: '';
+    @apply absolute inset-0 rounded-md opacity-0 blur-xl
+           bg-brand transition-opacity duration-300;
+    z-index: -1;
+  }
+  
+  .cta-glow:hover::before {
+    @apply opacity-50;
+  }
+
+  .card {
+    /* Card base para secciones */
+    @apply p-6 bg-white rounded-xl shadow-md border border-gray-200
+           dark:bg-gray-800 dark:border-gray-700 transition-colors;
+  }
+  
+  .card-title {
+    @apply text-xl font-bold mb-4 text-gray-900 dark:text-gray-100;
+  }
+}
+

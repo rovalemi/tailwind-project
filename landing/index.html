@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameHub — Landing de Videojuegos Multiplataforma</title>
+  <meta name="description" content="Descubre lanzamientos, torneos y guías rápidas de videojuegos. Suscríbete y recibe avisos antes que nadie." />
+  <link href="/landing/src/style.css" rel="stylesheet" />
+  <!-- Performance: hint de prioridad para el hero -->
+  <link rel="preload" as="image" href="/landing/public/img/hero.jpg" imagesrcset="/landing/public/img/hero.jpg 1x" fetchpriority="high">
+</head>
+
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-950 dark:text-gray-100 min-h-screen">
+  <!-- ========================
+       HEADER / NAV
+  ========================= -->
+  <header class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between" role="banner">
+    <a class="text-xl font-bold text-brand focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 rounded" href="/landing/index.html">
+      <span class="sr-only">Inicio</span>
+      GameHub
+    </a>
+
+    <div class="flex items-center gap-3">
+      <!-- Toggle de tema -->
+      <button 
+        id="theme-toggle" 
+        class="rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 transition-colors"
+        aria-label="Alternar tema oscuro/claro"
+        aria-pressed="false"
+      >
+        <span class="sr-only">Tema</span>
+        🌓
+      </button>
+
+      <button 
+        id="menu-btn" 
+        class="md:hidden rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2" 
+        aria-controls="menu" 
+        aria-expanded="false" 
+        aria-label="Abrir menú"
+      >
+        Menú
+      </button>
+    </div>
+
+    <nav id="menu" class="hidden md:flex text-sm flex-col md:flex-row items-center gap-2" aria-label="Principal">
+      <a class="px-2 py-1 md:py-0 hover:underline focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 rounded" href="../parte10.html">Volver Parte 10</a>
+      <a class="px-2 py-1 md:py-0 hover:underline focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 rounded" href="#catalogo">Catálogo</a>
+      <a class="px-2 py-1 md:py-0 hover:underline focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 rounded" href="#calendario">Torneos</a>
+      <a class="px-2 py-1 md:py-0 hover:underline focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 rounded" href="#ranking">Ranking</a>
+      <a class="px-2 py-1 md:py-0 hover:underline focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 rounded" href="#contacto">Contacto</a>
+      <a class="px-2 py-1 md:py-0 hover:underline focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 rounded" href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-12">
+    <!-- ========================
+         HERO
+    ========================= -->
+    <section class="rounded-2xl bg-gradient-to-br from-black via-gray-800 to-gray-900 p-8 md:p-12 text-white shadow-lg" aria-labelledby="hero-titulo">
+      <p class="text-xs uppercase tracking-[0.35em] text-brand">Nuevo</p>
+      <h1 id="hero-titulo" class="mt-2 text-3xl md:text-4xl font-black leading-tight">Juega, compite y aprende</h1>
+      <p class="mt-2 max-w-prose text-sm md:text-base text-indigo-100">
+        Un solo lugar para descubrir lanzamientos, torneos y guías rápidas. Suscríbete y recibe avisos antes que nadie.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button class="btn btn-primary cta-glow" onclick="document.getElementById('newsletter-email').focus()">Suscribirse</button>
+        <a class="btn btn-ghost" href="#catalogo">Ver catálogo</a>
+      </div>
+    </section>
+
+    <!-- ========================
+         NEWSLETTER (suscríbete)
+    ========================= -->
+    <section class="card" aria-labelledby="newsletter-titulo">
+      <h2 id="newsletter-titulo" class="card-title">Suscríbete a nuestra newsletter</h2>
+      <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+        Recibe avisos de nuevos lanzamientos, torneos y contenido exclusivo antes que nadie.
+      </p>
+      <form class="flex flex-col sm:flex-row gap-3" novalidate>
+        <label for="newsletter-email" class="sr-only">Email</label>
+        <input 
+          id="newsletter-email"
+          type="email" 
+          name="email" 
+          placeholder="tu@email.com"
+          autocomplete="email"
+          required
+          class="flex-1 rounded-md border border-gray-300 dark:border-gray-600 px-4 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+          aria-invalid="false"
+        />
+        <button type="submit" class="btn btn-primary">Suscribirse</button>
+      </form>
+    </section>
+
+    <!-- ========================
+         CATÁLOGO + FILTROS
+    ========================= -->
+    <section id="catalogo" class="card" aria-labelledby="catalogo-titulo">
+      <h2 id="catalogo-titulo" class="card-title">Vitrina de juegos con filtros</h2>
+      <div class="flex flex-wrap items-center gap-2 text-sm" role="toolbar" aria-label="Filtros por plataforma">
+        <button class="chip" data-filter="all" aria-pressed="true">Todas</button>
+        <button class="chip" data-filter="pc" aria-pressed="false">PC</button>
+        <button class="chip" data-filter="ps" aria-pressed="false">PlayStation</button>
+        <button class="chip" data-filter="xbox" aria-pressed="false">Xbox</button>
+        <button class="chip" data-filter="switch" aria-pressed="false">Switch</button>
+        <button class="chip" data-filter="mobile" aria-pressed="false">Mobile</button>
+      </div>
+
+      <div id="grid-juegos" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Cada tarjeta declara data-platform con una lista separada por comas -->
+        <article class="panel" data-platform="pc,ps,xbox,switch,mobile">
+          <img class="w-full h-36 object-cover rounded-md" src="/landing/public/img/Fortnite.jpeg" alt="Artwork de Fortnite" loading="lazy">
+          <div class="mt-3">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100">Fortnite</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Battle royale</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="chip">BR</span>
+              <span class="chip">PC</span><span class="chip">PS</span><span class="chip">Xbox</span><span class="chip">Switch</span><span class="chip">Mobile</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" data-platform="pc">
+          <img class="w-full h-36 object-cover rounded-md" src="/landing/public/img/Valorant.jpeg" alt="Artwork de Valorant" loading="lazy">
+          <div class="mt-3">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100">Valorant</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Shooter táctico</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="chip">Shooter</span><span class="chip">PC</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" data-platform="pc,ps,xbox,switch">
+          <img class="w-full h-36 object-cover rounded-md" src="/landing/public/img/EAFC25.jpeg" alt="Artwork de EA FC 25" loading="lazy">
+          <div class="mt-3">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100">EA FC 25</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Deportes</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="chip">Sports</span><span class="chip">PC</span><span class="chip">PS</span><span class="chip">Xbox</span><span class="chip">Switch</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" data-platform="pc,ps,mobile">
+          <img class="w-full h-36 object-cover rounded-md" src="/landing/public/img/Genshin Impact.jpg" alt="Artwork de Genshin Impact" loading="lazy">
+          <div class="mt-3">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100">Genshin Impact</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400">ARPG</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="chip">ARPG</span><span class="chip">PC</span><span class="chip">PS</span><span class="chip">Mobile</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" data-platform="multi">
+          <img class="w-full h-36 object-cover rounded-md" src="/landing/public/img/Minecraft.jpg" alt="Artwork de Minecraft" loading="lazy">
+          <div class="mt-3">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100">Minecraft</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Sandbox</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="chip">Sandbox</span><span class="chip">Multiplataforma</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" data-platform="pc,ps,xbox,switch">
+          <img class="w-full h-36 object-cover rounded-md" src="/landing/public/img/Apex Legends.jpg" alt="Artwork de Apex Legends" loading="lazy">
+          <div class="mt-3">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100">Apex Legends</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Battle royale</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="chip">BR</span><span class="chip">PC</span><span class="chip">PS</span><span class="chip">Xbox</span><span class="chip">Switch</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" data-platform="multi">
+          <img class="w-full h-36 object-cover rounded-md" src="/landing/public/img/Roblox.jpg" alt="Artwork de Roblox" loading="lazy">
+          <div class="mt-3">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100">Roblox</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Plataforma UGC</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="chip">UGC</span><span class="chip">Multiplataforma</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" data-platform="pc">
+          <img class="w-full h-36 object-cover rounded-md" src="/landing/public/img/League of Legends.jpeg" alt="Artwork de League of Legends" loading="lazy">
+          <div class="mt-3">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100">League of Legends</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400">MOBA</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="chip">MOBA</span><span class="chip">PC</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================
+         CALENDARIO DEL MES
+    ========================= -->
+    <section id="calendario" class="card" aria-labelledby="cal-titulo">
+      <h2 id="cal-titulo" class="card-title">Calendario de torneos del mes</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <article class="panel">
+          <h3 class="font-semibold text-gray-900 dark:text-gray-100">Próximos eventos</h3>
+          <ul class="mt-2 divide-y divide-gray-200 dark:divide-gray-700 text-sm" aria-live="polite">
+            <li class="py-2 flex items-center justify-between">
+              <span class="text-gray-900 dark:text-gray-100">Apex — Trios Cup</span>
+              <time class="text-gray-500 dark:text-gray-400" datetime="2025-11-12">12 nov</time>
+            </li>
+            <li class="py-2 flex items-center justify-between">
+              <span class="text-gray-900 dark:text-gray-100">EA FC — Qualifier EU</span>
+              <time class="text-gray-500 dark:text-gray-400" datetime="2025-11-16">16 nov</time>
+            </li>
+            <li class="py-2 flex items-center justify-between">
+              <span class="text-gray-900 dark:text-gray-100">LoL — Amateur Clash</span>
+              <time class="text-gray-500 dark:text-gray-400" datetime="2025-11-23">23 nov</time>
+            </li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3 class="font-semibold text-gray-900 dark:text-gray-100">Formato</h3>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
+            Las fechas están en formato local. Añade enlaces a bases y registro si existen.
+          </p>
+          <ul class="mt-3 text-sm list-disc list-inside text-gray-600 dark:text-gray-300 space-y-1">
+            <li>Inscripción gratuita</li>
+            <li>Eliminación directa</li>
+            <li>Stream opcional</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================
+         RANKING
+    ========================= -->
+    <section id="ranking" class="card" aria-labelledby="rank-titulo">
+      <h2 id="rank-titulo" class="card-title">Ranking de muestra</h2>
+      <article class="panel">
+        <table class="table-lite" role="table">
+          <caption class="sr-only">Tabla de ranking con posiciones y puntos</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="text-left">Pos</th>
+              <th scope="col" class="text-left">Equipo</th>
+              <th scope="col" class="text-left">Juego</th>
+              <th scope="col" class="text-right">Puntos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr tabindex="0" role="row" aria-label="Posición 1: Alpha, Valorant, 1280 puntos">
+              <td>1</td><td>Alpha</td><td>Valorant</td><td class="text-right">1280</td>
+            </tr>
+            <tr tabindex="0" role="row" aria-label="Posición 2: Nova, LoL, 1190 puntos">
+              <td>2</td><td>Nova</td><td>LoL</td><td class="text-right">1190</td>
+            </tr>
+            <tr tabindex="0" role="row" aria-label="Posición 3: Echo, EA FC 25, 950 puntos">
+              <td>3</td><td>Echo</td><td>EA FC 25</td><td class="text-right">950</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <!-- ========================
+         FORMULARIO
+    ========================= -->
+    <section id="contacto" class="card" aria-labelledby="form-titulo">
+      <h2 id="form-titulo" class="card-title">Formulario para prensa y creadores</h2>
+      <form class="panel grid gap-4 md:grid-cols-2" novalidate>
+        <label class="block">
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Nombre</span>
+          <input 
+            required 
+            class="mt-1 w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2" 
+            type="text" 
+            name="name" 
+            autocomplete="name"
+            aria-required="true"
+          />
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Email</span>
+          <input 
+            required 
+            class="peer mt-1 w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2" 
+            type="email" 
+            name="email" 
+            autocomplete="email" 
+            aria-invalid="false"
+            aria-required="true"
+          />
+          <small class="text-xs text-red-600 dark:text-red-400 hidden peer-invalid:block mt-1">Introduce un email válido.</small>
+        </label>
+        <label class="md:col-span-2 block">
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Mensaje</span>
+          <textarea 
+            required 
+            class="mt-1 w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2" 
+            rows="4" 
+            name="message"
+            aria-required="true"
+          ></textarea>
+        </label>
+        <button class="md:col-span-2 btn btn-primary cta-glow" type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <!-- ========================
+         FAQ
+    ========================= -->
+    <section id="faq" class="card" aria-labelledby="faq-titulo">
+      <h2 id="faq-titulo" class="card-title">Preguntas frecuentes</h2>
+      <div class="grid gap-3 md:grid-cols-2">
+        <details class="panel">
+          <summary class="cursor-pointer font-semibold text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 rounded">¿Cómo me registro a los torneos?</summary>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Desde la sección Calendario, cada torneo enlaza a su página de registro con requisitos y horarios.</p>
+        </details>
+        <details class="panel">
+          <summary class="cursor-pointer font-semibold text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 rounded">¿Cuánto cuesta la suscripción?</summary>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">La newsletter es gratuita. Anunciaremos planes premium opcionales más adelante.</p>
+        </details>
+        <details class="panel">
+          <summary class="cursor-pointer font-semibold text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 rounded">¿Qué plataformas están soportadas?</summary>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">PC, PlayStation, Xbox, Nintendo Switch y móvil. Usa los filtros del catálogo para explorar.</p>
+        </details>
+        <details class="panel">
+          <summary class="cursor-pointer font-semibold text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 rounded">¿Puedo enviar notas de prensa?</summary>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Sí. Usa el formulario y marca tu perfil como prensa o creador en el mensaje.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 py-10 text-center text-xs text-gray-500 dark:text-gray-400" role="contentinfo">
+    <p>GameHub · Landing de videojuegos multiplataforma · Tailwind v4.1</p>
+    <p class="mt-2">
+      <a href="/parte10.html" class="hover:underline focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 rounded">Ver instrucciones del encargo</a>
+    </p>
+  </footer>
+
+  <script src="/landing/src/main.js"></script>
+  
+  <script>
+    // Menú responsive con ARIA
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    if (menuBtn && menu) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = menu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+    }
+    
+    // Validación del formulario de newsletter
+    document.querySelector('form[novalidate]')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = this.querySelector('input[type="email"]');
+      if (email && email.checkValidity()) {
+        alert('¡Gracias por suscribirte! (Demo)');
+        this.reset();
+      } else {
+        email?.focus();
+        email?.setAttribute('aria-invalid', 'true');
+      }
+    });
+  </script>
+</body>
+</html>
+
